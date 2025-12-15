@@ -4,6 +4,19 @@
 **Created**: [DATE]  
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
+**Architecture Layer**: [Specify: xxx-api (Rust) / xxx-model (Python) / xxx-agent (Go) / xxx-page (Frontend) / xxx-deploy (Infrastructure)]
+
+## Constitution Alignment (Trinity v1.0.0)
+
+This specification adheres to:
+- **Multi-Stack Architecture**: Feature implemented in designated layer only (no cross-layer logic mixing)
+- **Class-Based Design**: All business logic in classes; utility functions in dedicated Utility class
+- **Documentation Standards**: All public methods/functions will include @description, @param, @return
+- **Function Complexity**: No function exceeding 20-30 lines; complex logic delegated to helpers
+- **Testing-First**: Unit/integration tests written before implementation (TDD)
+- **Structured Logging**: Critical operations emit JSON-structured logs
+
+---
 
 ## User Scenarios & Testing *(mandatory)*
 

@@ -31,7 +31,17 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+According to **Trinity Constitution v1.0.0**, verify:
+
+- [ ] **Architecture Layer**: Feature targets `xxx-api` (Rust GraphQL), `xxx-model` (Python ML), `xxx-agent` (Go), `xxx-page` (Frontend), or `xxx-deploy` (Infrastructure)?
+- [ ] **Class-Based Design**: All business logic encapsulated in classes; no global functions except utilities.
+- [ ] **Documentation**: All public methods will have @description, @param, @return annotations.
+- [ ] **Function Length**: No function > 20-30 lines (excluding comments). Complex logic extracted to helpers.
+- [ ] **Testing Discipline**: TDD approach confirmed - tests written BEFORE implementation.
+- [ ] **Structured Logging**: JSON logging planned for critical operations (order execution, predictions, risk events).
+- [ ] **Version Impact**: Does this introduce breaking changes requiring MAJOR/MINOR version bump?
+
+**Gate Status**: [PASS / FAIL - with remediation plan if needed]
 
 ## Project Structure
 

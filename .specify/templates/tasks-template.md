@@ -1,12 +1,13 @@
 ---
 
-description: "Task list template for feature implementation"
+description: "Task list template for feature implementation per Trinity Constitution v1.0.0"
 ---
 
 # Tasks: [FEATURE NAME]
 
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+**Constitution**: [Trinity v1.0.0](../../memory/constitution.md) - All tasks must enforce class-based design, function limits, TDD, and structured logging
 
 **Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
 
@@ -18,12 +19,13 @@ description: "Task list template for feature implementation"
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
 
-## Path Conventions
+## Path Conventions (Trinity Multi-Layer Architecture)
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **xxx-api** (Rust): `src/domain/`, `src/service/`, `src/adapter/`, `src/graphql/`
+- **xxx-model** (Python): `src/models/`, `src/features/`, `src/services/`, `src/utils/`
+- **xxx-agent** (Go): `internal/`, `pkg/`
+- **xxx-page** (Frontend): `src/components/`, `src/pages/`, `src/hooks/`, `src/utils/`
+- **xxx-deploy**: `docker-compose.yml`, `k8s/`, `terraform/`
 
 <!-- 
   ============================================================================
@@ -40,13 +42,21 @@ description: "Task list template for feature implementation"
   - Tested independently
   - Delivered as an MVP increment
   
+  CONSTITUTION COMPLIANCE REQUIREMENT:
+  - Each implementation task must include:
+    * Class definition (never standalone functions)
+    * @description, @param, @return documentation
+    * Function limits (max 20-30 lines per method)
+    * Unit test coverage written FIRST (TDD)
+    * Structured JSON logging for critical operations
+  
   DO NOT keep these sample tasks in the generated tasks.md file.
   ============================================================================
 -->
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Project initialization and basic structure
+**Purpose**: Project initialization and basic structure per Trinity Constitution
 
 - [ ] T001 Create project structure per implementation plan
 - [ ] T002 Initialize [language] project with [framework] dependencies
